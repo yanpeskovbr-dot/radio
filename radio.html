@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Радио Etched</title>
+    <style>
+        body { background: #1a1a2e; font-family: Arial; padding: 20px; }
+        button { 
+            width: 100%; padding: 20px; margin: 10px 0; 
+            font-size: 20px; border: none; border-radius: 10px;
+            background: #e94560; color: white; cursor: pointer;
+        }
+        input { width: 100%; padding: 15px; font-size: 16px; margin: 10px 0; }
+        #status { color: white; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h2 style="color:white">🎵 Радио</h2>
+    <div id="status">Сейчас: <span id="current">ничего</span></div>
+    
+    <!-- ТВОИ КНОПКИ - ЗАМЕНИ ССЫЛКИ -->
+    <button onclick="play('https://example.com/song1.mp3', 'Песня 1')">🎵 Песня 1</button>
+    <button onclick="play('https://example.com/song2.mp3', 'Песня 2')">🎵 Песня 2</button>
+    <button onclick="play('https://example.com/siren.mp3', 'Сирена')">🚨 Сирена</button>
+    <button onclick="play('https://example.com/radio.m3u', 'Радио')">📻 Радио</button>
+    
+    <input type="text" id="url" placeholder="Или вставь свою ссылку">
+    <button onclick="playCustom()">▶️ Играть свою</button>
+    
+    <a id="link" style="display:none" download="radio.mp3"></a>
+    
+    <script>
+        const link = document.getElementById('link');
+        const current = document.getElementById('current');
+        
+        async function play(url, name) {
+            current.textContent = '⏳ Загрузка...';
+            try {
+                const res = await fetch(url);
+                const blob = await res.blob();
+                link.href = URL.createObjectURL(blob);
+                current.textContent = name;
+                alert('✅ Готово! В игре используй: ' + window.location.origin + '/radio.mp3');
+            } catch(e) {
+                current.textContent = '❌ Ошибка';
+                alert('Ошибка загрузки');
+            }
+        }
+        
+        function playCustom() {
+            const url = document.getElementById('url').value;
+            if(url) play(url, 'Своя ссылка');
+        }
+    </script>
+    
+    <p style="color:gray; margin-top:30px">
+    Запусти: npx http-server -p 8000<br>
+    В игре: http://ТВОЙ_IP:8000/radio.mp3
+    </p>
+</body>
+</html>
